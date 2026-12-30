@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaming Jersey — Jerseys Download Karo</title>
+<meta name="description" content="Gaming jerseys ki gallery. Jersey par tap karo aur seedha download karo.">
+<meta name="theme-color" content="#070b24">
+<style>
+  :root{
+    --bg:#070b24; --bg2:#0b1033; --card:rgba(255,255,255,.06);
+    --border:rgba(255,255,255,.13); --text:#f2f5ff; --muted:#a7b0d8;
+    --cyan:#22d3ee; --violet:#8b5cf6; --pink:#ec4899;
+    --grad:linear-gradient(92deg,var(--cyan),var(--violet) 58%,var(--pink));
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:
+      radial-gradient(700px 420px at 12% -6%,rgba(34,211,238,.22),transparent 62%),
+      radial-gradient(760px 460px at 92% 4%,rgba(139,92,246,.26),transparent 62%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 340px);
+    color:var(--text);min-height:100vh;-webkit-tap-highlight-color:transparent;
+  }
+  .topbar{height:5px;background:var(--grad)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px 56px}
+
+  /* ---------- Header ---------- */
+  header{display:flex;align-items:center;gap:12px;padding:18px 0 8px}
+  .logo{
+    flex:0 0 auto;width:52px;height:52px;border-radius:16px;cursor:pointer;
+    display:grid;place-items:center;background:rgba(255,255,255,.07);
+    border:1px solid var(--border);box-shadow:0 0 24px rgba(34,211,238,.35);
+    user-select:none;-webkit-user-select:none;
+  }
+  .logo svg{width:36px;height:34px}
+  .brand{font-size:clamp(21px,5.4vw,32px);font-weight:900;letter-spacing:.02em;line-height:1.05;text-transform:uppercase}
+  .brand .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand small{display:block;font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;margin-top:3px}
+  .share-btn{
+    margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;
+    background:#22c55e;color:#06280f;border:0;border-radius:999px;cursor:pointer;
+    font-weight:800;font-size:13px;padding:10px 15px;box-shadow:0 6px 22px rgba(34,197,94,.35);
+  }
+  .share-btn svg{width:17px;height:17px;fill:#06280f}
+  .share-btn:active{transform:scale(.97)}
+
+  /* ---------- Hero ---------- */
+  .hero{text-align:center;padding:34px 6px 8px}
+  .hero .kick{font-size:11px;font-weight:900;letter-spacing:.3em;color:var(--cyan);text-transform:uppercase}
+  .hero h1{font-size:clamp(34px,9vw,64px);line-height:1.02;font-weight:900;text-transform:uppercase;margin:10px 0 12px}
+  .hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:15px;line-height:1.55;max-width:520px;margin:0 auto}
+  .hero .cta{
+    display:inline-block;margin-top:20px;background:var(--grad);color:#fff;text-decoration:none;
+    font-weight:900;font-size:15px;padding:14px 28px;border-radius:999px;
+    box-shadow:0 10px 32px rgba(139,92,246,.45);
+  }
+  .hero .cta:active{transform:scale(.97)}
+
+  /* ---------- Controls ---------- */
+  .controls{margin:30px 0 16px;display:grid;gap:13px}
+  .search{
+    width:100%;padding:14px 18px;border-radius:999px;font-size:15px;color:var(--text);
+    background:var(--card);border:1px solid var(--border);outline:none;backdrop-filter:blur(8px);
+  }
+  .search::placeholder{color:var(--muted)}
+  .search:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.22)}
+  .chips{display:flex;gap:9px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--border);background:var(--card);color:var(--text);
+    border-radius:999px;padding:9px 17px;font-size:13px;font-weight:800;cursor:pointer;
+  }
+  .chip.active{background:var(--grad);border-color:transparent;color:#fff}
+  .section-title{font-size:20px;font-weight:900;margin:8px 0 14px;text-transform:uppercase;letter-spacing:.03em}
+  .section-title span{color:var(--cyan)}
+
+  /* ---------- Gallery ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+  @media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    overflow:hidden;cursor:pointer;backdrop-filter:blur(10px);text-align:left;color:var(--text);
+    transition:transform .15s ease,border-color .15s ease;padding:0;font:inherit;width:100%;
+  }
+  .card:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.55)}
+  .card:active{transform:scale(.985)}
+  .thumb{position:relative;aspect-ratio:1/1;background:radial-gradient(300px 200px at 50% 30%,rgba(139,92,246,.28),rgba(7,11,36,.2));display:grid;place-items:center;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb img.graphic{object-fit:contain;padding:12%}
+  .badge{
+    position:absolute;top:10px;left:10px;font-size:10px;font-weight:900;letter-spacing:.12em;
+    background:rgba(7,11,36,.78);color:var(--cyan);border:1px solid rgba(34,211,238,.5);
+    padding:4px 9px;border-radius:999px;
+  }
+  .dl-badge{
+    position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;
+    display:grid;place-items:center;background:var(--grad);box-shadow:0 6px 18px rgba(139,92,246,.5);
+  }
+  .dl-badge svg{width:17px;height:17px;fill:#fff}
+  .card-body{padding:12px 13px 13px}
+  .card-body h3{font-size:15px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card-body .cat{font-size:12px;color:var(--muted);margin-top:2px}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:11px;gap:8px}
+  .dl-text{font-size:12px;font-weight:900;color:var(--cyan);letter-spacing:.04em}
+  .view-btn{
+    border:1px solid var(--border);background:rgba(255,255,255,.07);color:var(--text);
+    font-size:12px;font-weight:800;border-radius:999px;padding:7px 12px;cursor:pointer;
+  }
+  .view-btn:active{transform:scale(.96)}
+  .empty,.loading{
+    grid-column:1/-1;text-align:center;color:var(--muted);padding:44px 16px;font-size:15px;line-height:1.6;
+    border:1px dashed var(--border);border-radius:var(--radius);background:rgba(255,255,255,.03);
+  }
+  footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;padding:36px 10px 0}
+  .wa-contact{
+    display:none;margin:26px auto 0;align-items:center;gap:9px;background:#22c55e;color:#06280f;
+    font-weight:900;font-size:15px;text-decoration:none;padding:14px 26px;border-radius:999px;
+    box-shadow:0 10px 30px rgba(34,197,94,.35);width:fit-content;
+  }
+  .wa-contact svg{width:20px;height:20px;fill:#06280f}
+
+  /* ---------- Preview modal ---------- */
+  .modal{
+    position:fixed;inset:0;background:rgba(3,5,20,.78);backdrop-filter:blur(6px);
+    display:none;align-items:flex-end;justify-content:center;z-index:50;padding:10px;
+  }
+  .modal.open{display:flex}
+  @media(min-width:640px){.modal{align-items:center}}
+  .sheet{
+    background:linear-gradient(180deg,#141a45,#0b1033);border:1px solid var(--border);
+    border-radius:26px;width:100%;max-width:520px;max-height:94vh;overflow:auto;padding:16px;
+  }
+  .sheet .big{border-radius:18px;overflow:hidden;background:radial-gradient(420px 280px at 50% 28%,rgba(139,92,246,.32),rgba(7,11,36,.25));display:grid;place-items:center}
+  .sheet .big img{width:100%;max-height:56vh;object-fit:contain;display:block}
+  .sheet h2{font-size:22px;font-weight:900;margin:16px 2px 3px}
+  .sheet .cat{color:var(--muted);font-size:13.5px;margin:0 2px 16px}
+  .big-dl{
+    width:100%;border:0;cursor:pointer;background:var(--grad);color:#fff;font-weight:900;
+    font-size:17px;padding:16px;border-radius:16px;box-shadow:0 12px 34px rgba(139,92,246,.45);
+  }
+  .big-dl:active{transform:scale(.98)}
+  .close-btn{
+    width:100%;margin-top:10px;border:1px solid var(--border);background:rgba(255,255,255,.06);
+    color:var(--text);font-weight:800;font-size:14px;padding:13px;border-radius:16px;cursor:pointer;
+  }
+
+  /* ---------- Admin ---------- */
+  #adminView{display:none}
+  .admin-head{display:flex;align-items:center;gap:12px;padding:22px 0 6px;flex-wrap:wrap}
+  .admin-head h1{font-size:26px;font-weight:900;text-transform:uppercase}
+  .admin-head h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .back-btn{
+    margin-left:auto;border:1px solid var(--border);background:var(--card);color:var(--text);
+    font-weight:800;font-size:13px;border-radius:999px;padding:10px 16px;cursor:pointer;
+  }
+  .panel{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:18px;margin-top:16px;backdrop-filter:blur(10px);
+  }
+  .panel h2{font-size:17px;font-weight:900;margin-bottom:12px}
+  .notice{
+    border:1px solid rgba(245,158,11,.55);background:rgba(245,158,11,.12);color:#fde68a;
+    border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.65;
+  }
+  .notice b{color:#fff}
+  .error-box{
+    border:1px solid rgba(244,63,94,.55);background:rgba(244,63,94,.12);color:#fecdd3;
+    border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.65;
+  }
+  label{display:block;font-size:13px;font-weight:800;color:var(--muted);margin:14px 0 6px}
+  input[type=text],input[type=url],select{
+    width:100%;padding:13px 15px;border-radius:13px;font-size:15px;color:var(--text);
+    background:rgba(7,11,36,.55);border:1px solid var(--border);outline:none;font-family:inherit;
+  }
+  input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.2)}
+  input[type=file]{width:100%;font-size:14px;color:var(--muted);padding:10px 0}
+  .photo-preview{display:none;width:130px;height:130px;object-fit:cover;border-radius:14px;border:1px solid var(--border);margin-top:8px}
+  .primary-btn{
+    width:100%;margin-top:20px;border:0;cursor:pointer;background:var(--grad);color:#fff;
+    font-weight:900;font-size:16px;padding:15px;border-radius:14px;
+    box-shadow:0 10px 30px rgba(139,92,246,.4);
+  }
+  .primary-btn:disabled{opacity:.55;cursor:wait}
+  .ghost-btn{
+    width:100%;margin-top:10px;border:1px solid var(--border);background:rgba(255,255,255,.05);
+    color:var(--text);font-weight:800;font-size:14px;padding:12px;border-radius:14px;cursor:pointer;display:none;
+  }
+  .google-btn{
+    display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1f2937;border:0;cursor:pointer;
+    font-weight:800;font-size:15px;padding:13px 22px;border-radius:999px;
+  }
+  .google-btn svg{width:19px;height:19px}
+  .user-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+  .user-row b{color:var(--text)}
+  .signout-btn{
+    margin-left:auto;border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);
+    font-weight:800;font-size:12.5px;border-radius:999px;padding:8px 14px;cursor:pointer;
+  }
+  .admin-item{display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .admin-item:last-child{border-bottom:0}
+  .admin-item img{width:56px;height:56px;border-radius:12px;object-fit:cover;border:1px solid var(--border);background:rgba(255,255,255,.05)}
+  .admin-item .info{min-width:0;flex:1}
+  .admin-item .info b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .admin-item .info span{font-size:12px;color:var(--muted)}
+  .mini-btn{
+    border:1px solid var(--border);background:rgba(255,255,255,.07);color:var(--text);
+    font-size:12.5px;font-weight:800;border-radius:999px;padding:8px 13px;cursor:pointer;flex:0 0 auto;
+  }
+  .mini-btn.danger{border-color:rgba(244,63,94,.6);color:#fda4af}
+  .hint{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:6px}
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);z-index:80;
+    background:#141a45;color:#fff;border:1px solid rgba(34,211,238,.5);border-radius:999px;
+    padding:12px 20px;font-size:14px;font-weight:700;box-shadow:0 14px 40px rgba(0,0,0,.5);
+    transition:transform .25s ease;max-width:92vw;text-align:center;
+  }
+  .toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+
+<!-- ================= PUBLIC SITE ================= -->
+<div id="publicView">
+  <div class="wrap">
+    <header>
+      <div class="logo" id="logo" title="Gaming Jersey" aria-label="Gaming Jersey logo">
+        <svg viewBox="0 0 100 90" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M32 8 L12 20 L22 42 L30 36 L30 84 L70 84 L70 36 L78 42 L88 20 L68 8 Q50 22 32 8Z" fill="url(#lg)"/><path d="M30 58 L70 58 L70 68 L30 68Z" fill="#070b24" opacity=".55"/><text x="50" y="50" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">07</text></svg>
+      </div>
+      <div class="brand">Gaming <span class="grad">Jersey</span><small>Jersey Gallery</small></div>
+      <button class="share-btn" id="shareBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88m8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg>
+        Share
+      </button>
+    </header>
+
+    <section class="hero">
+      <div class="kick">Gaming Jersey Collection</div>
+      <h1>Apni Team<br>Ki <span class="grad">Jersey</span></h1>
+      <p>Neeche apni pasand ki jersey chuno. Jersey par tap karte hi wo seedha download ho jayegi.</p>
+      <a class="cta" href="#gallery">Jerseys Dekho</a>
+    </section>
+
+    <div class="controls" id="gallery">
+      <input class="search" id="searchInput" type="text" placeholder="Jersey search karo..." autocomplete="off">
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <h2 class="section-title">Latest <span>Jerseys</span></h2>
+    <div class="grid" id="grid"><div class="loading">Jerseys load ho rahi hain...</div></div>
+
+    <a class="wa-contact" id="waContact" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88m8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg>
+      WhatsApp Par Baat Karo
+    </a>
+
+    <footer>
+      Gaming Jersey — apni team ki jersey, ek tap me download.<br>
+      Dostoon ke sath link share karo aur apni team ko tayyar karo.
+    </footer>
+  </div>
+</div>
+
+<!-- ================= ADMIN (hidden) ================= -->
+<div id="adminView">
+  <div class="wrap">
+    <div class="admin-head">
+      <h1>Admin <span>Panel</span></h1>
+      <button class="back-btn" id="backBtn" type="button">Gallery Dekho</button>
+    </div>
+
+    <div class="panel" id="setupPanel" style="display:none">
+      <div class="notice">
+        <b>Setup abhi baaki hai.</b><br>
+        Website abhi demo mode me hai, is liye asli jersey upload nahi hogi.
+        Pehle <b>config.js</b> me apni Firebase settings lagao.
+        Poora tareeqa <b>README-SETUP.md</b> file me step by step likha hai.
+      </div>
+    </div>
+
+    <div class="panel" id="authPanel" style="display:none">
+      <h2>Sign In Karo</h2>
+      <p class="hint" style="margin:0 0 16px">Sirf owner ka Gmail admin ban sakta hai. Apne Gmail se sign in karo.</p>
+      <button class="google-btn" id="signInBtn" type="button">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+        Google Se Sign In
+      </button>
+    </div>
+
+    <div class="panel" id="userPanel" style="display:none">
+      <div class="user-row">
+        <span>Sign in hai: <b id="userEmail"></b></span>
+        <button class="signout-btn" id="signOutBtn" type="button">Sign Out</button>
+      </div>
+      <div class="error-box" id="notAllowed" style="display:none;margin-top:14px">
+        <b>Ye Gmail admin nahi hai.</b><br>
+        Is account se jersey add, edit ya delete nahi ho sakti.
+        Owner wale Gmail se sign in karo.
+      </div>
+    </div>
+
+    <div class="panel" id="formPanel" style="display:none">
+      <h2 id="formTitle">Nayi Jersey Add Karo</h2>
+      <form id="jerseyForm">
+        <label for="fName">Jersey Ka Name</label>
+        <input type="text" id="fName" placeholder="Maslan: Pakistan Pro Jersey" required maxlength="80">
+
+        <label for="fCategory">Category</label>
+        <input type="text" id="fCategory" placeholder="Maslan: Gaming, Football, Cricket" required maxlength="40" list="catList">
+        <datalist id="catList">
+          <option value="Gaming"></option>
+          <option value="Football"></option>
+          <option value="Cricket"></option>
+          <option value="Esports"></option>
+        </datalist>
+
+        <label for="fPhoto">Jersey Ki Photo</label>
+        <input type="file" id="fPhoto" accept="image/*">
+        <img class="photo-preview" id="photoPreview" alt="Photo preview">
+        <p class="hint" id="photoHint">Phone ki gallery se photo chuno. Photo khud chhoti (compress) ho kar save hogi.</p>
+
+        <label for="fDownload">Download Link (optional)</label>
+        <input type="url" id="fDownload" placeholder="https://...">
+        <p class="hint">Agar link lagao ge to jersey par tap karne se ye link khulega. Link khali chhoro ge to photo hi download hogi.</p>
+
+        <button class="primary-btn" id="submitBtn" type="submit">Jersey Add Karo</button>
+        <button class="ghost-btn" id="cancelEditBtn" type="button">Edit Cancel Karo</button>
+      </form>
+    </div>
+
+    <div class="panel" id="listPanel" style="display:none">
+      <h2>Meri Jerseys</h2>
+      <div id="adminList"><p class="hint">Load ho raha hai...</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Preview modal ================= -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Jersey preview">
+  <div class="sheet">
+    <div class="big"><img id="modalImg" alt="Jersey"></div>
+    <h2 id="modalName"></h2>
+    <p class="cat" id="modalCat"></p>
+    <button class="big-dl" id="modalDownload" type="button">Download Karo</button>
+    <button class="close-btn" id="modalClose" type="button">Band Karo</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+  "use strict";
+  var cfg = window.SITE_CONFIG || {};
+  var fb = cfg.firebaseConfig || {};
+  var ADMIN_EMAIL_HASH = String(cfg.ADMIN_EMAIL_HASH || "").trim().toLowerCase();
+
+  function isPlaceholder(v){ return !v || String(v).indexOf("YOUR_") === 0; }
+  var firebaseConfigured = !isPlaceholder(fb.apiKey) && !isPlaceholder(fb.projectId) && !isPlaceholder(fb.appId);
+  var demoMode = !firebaseConfigured;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var grid = $("grid"), chipsEl = $("chips"), searchInput = $("searchInput");
+
+  /* ---------- Sample jerseys (demo mode) ---------- */
+  function jerseyGraphic(c1, c2, num){
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/>' +
+      '</linearGradient></defs>' +
+      '<path d="M64 16 L24 40 L44 84 L60 72 L60 168 L140 168 L140 72 L156 84 L176 40 L136 16 Q100 44 64 16Z" fill="url(#g)"/>' +
+      '<path d="M60 116 L140 116 L140 136 L60 136Z" fill="#070b24" opacity=".5"/>' +
+      '<text x="100" y="100" text-anchor="middle" font-family="Arial" font-size="34" font-weight="900" fill="#ffffff">' + num + '</text>' +
+      '</svg>';
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+  var sampleJerseys = [
+    {id:"s1", name:"Neon Strike Jersey",  category:"Gaming",   imageUrl:jerseyGraphic("#22d3ee","#2563eb","07"), downloadUrl:"", sample:true},
+    {id:"s2", name:"Violet Storm Jersey", category:"Esports",  imageUrl:jerseyGraphic("#8b5cf6","#ec4899","10"), downloadUrl:"", sample:true},
+    {id:"s3", name:"Pakistan Green Jersey",category:"Cricket", imageUrl:jerseyGraphic("#16a34a","#052e16","56"), downloadUrl:"", sample:true},
+    {id:"s4", name:"Fire Red Jersey",     category:"Football", imageUrl:jerseyGraphic("#ef4444","#7f1d1d","09"), downloadUrl:"", sample:true},
+    {id:"s5", name:"Golden Champion Jersey",category:"Gaming", imageUrl:jerseyGraphic("#f59e0b","#92400e","01"), downloadUrl:"", sample:true},
+    {id:"s6", name:"Ocean Blue Jersey",   category:"Football", imageUrl:jerseyGraphic("#0ea5e9","#1e3a8a","11"), downloadUrl:"", sample:true}
+  ];
+
+  /* ---------- State ---------- */
+  var jerseys = [];
+  var activeCategory = "All";
+  var searchText = "";
+  var currentUser = null;
+  var isAdmin = false;
+  var editingId = null;
+  var editingImageUrl = "";
+  var db = null, auth = null;
+  var adminCheckPending = false;
+
+  /* ---------- Helpers ---------- */
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function safeImageUrl(u){
+    u = String(u || "");
+    if (/^https:\/\//i.test(u) || /^data:image\//i.test(u)) return u;
+    return "";
+  }
+  function safeLink(u){
+    u = String(u || "").trim();
+    if (/^https?:\/\//i.test(u)) return u;
+    return "";
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+  }
+  function siteUrl(){
+    return window.location.href.split("#")[0];
+  }
+
+  /* ---------- Gallery render ---------- */
+  function categories(){
+    var seen = {}, list = ["All"];
+    jerseys.forEach(function(j){
+      var c = (j.category || "").trim();
+      if (c && !seen[c.toLowerCase()]){ seen[c.toLowerCase()] = true; list.push(c); }
+    });
+    return list;
+  }
+  function renderChips(){
+    chipsEl.innerHTML = categories().map(function(c){
+      return '<button type="button" class="chip' + (c === activeCategory ? " active" : "") +
+             '" data-cat="' + esc(c) + '">' + esc(c === "All" ? "Sab Jerseys" : c) + "</button>";
+    }).join("");
+    Array.prototype.forEach.call(chipsEl.querySelectorAll(".chip"), function(btn){
+      btn.addEventListener("click", function(){
+        activeCategory = btn.getAttribute("data-cat");
+        renderChips(); renderGrid();
+      });
+    });
+  }
+  function visibleJerseys(){
+    return jerseys.filter(function(j){
+      var okCat = activeCategory === "All" ||
+        (j.category || "").toLowerCase() === activeCategory.toLowerCase();
+      var okSearch = !searchText ||
+        (j.name || "").toLowerCase().indexOf(searchText) !== -1 ||
+        (j.category || "").toLowerCase().indexOf(searchText) !== -1;
+      return okCat && okSearch;
+    });
+  }
+  var dlIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.6l3.6-3.6L17 11.4l-5 5-5-5 1.4-1.4L12 13.6V3h0zM5 19h14v2H5z" transform="translate(0,-1)"/></svg>';
+  function renderGrid(){
+    var list = visibleJerseys();
+    if (!list.length){
+      grid.innerHTML = '<div class="empty">Yahan abhi koi jersey nahi mili.<br>Search ya category badal kar dekho.</div>';
+      return;
+    }
+    grid.innerHTML = list.map(function(j){
+      var img = safeImageUrl(j.imageUrl);
+      var graphic = img.indexOf("data:image/svg") === 0;
+      return '' +
+      '<article class="card" data-id="' + esc(j.id) + '" role="button" tabindex="0" aria-label="' + esc(j.name) + ' download karo">' +
+        '<div class="thumb">' +
+          (img ? '<img class="' + (graphic ? "graphic" : "") + '" src="' + esc(img) + '" alt="' + esc(j.name) + '" loading="lazy">' : "") +
+          (j.sample ? '<span class="badge">SAMPLE</span>' : "") +
+          '<span class="dl-badge">' + dlIcon + "</span>" +
+        "</div>" +
+        '<div class="card-body">' +
+          "<h3>" + esc(j.name) + "</h3>" +
+          '<div class="cat">' + esc(j.category || "") + "</div>" +
+          '<div class="card-foot"><span class="dl-text">TAP = DOWNLOAD</span>' +
+          '<button type="button" class="view-btn" data-view="' + esc(j.id) + '">Bara Dekho</button></div>' +
+        "</div>" +
+      "</article>";
+    }).join("");
+
+    Array.prototype.forEach.call(grid.querySelectorAll(".card"), function(card){
+      var id = card.getAttribute("data-id");
+      card.addEventListener("click", function(){ downloadJersey(findJersey(id)); });
+      card.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " "){ e.preventDefault(); downloadJersey(findJersey(id)); }
+      });
+    });
+    Array.prototype.forEach.call(grid.querySelectorAll("[data-view]"), function(btn){
+      btn.addEventListener("click", function(e){
+        e.stopPropagation();
+        openPreview(findJersey(btn.getAttribute("data-view")));
+      });
+    });
+  }
+  function findJersey(id){
+    for (var i = 0; i < jerseys.length; i++) if (jerseys[i].id === id) return jerseys[i];
+    return null;
+  }
+  function renderAll(){ renderChips(); renderGrid(); renderAdminList(); }
+
+  /* ---------- Download ---------- */
+  function downloadJersey(j){
+    if (!j) return;
+    var link = safeLink(j.downloadUrl);
+    if (link){
+      window.open(link, "_blank", "noopener");
+      toast("Download link khul raha hai...");
+      return;
+    }
+    var img = safeImageUrl(j.imageUrl);
+    if (!img){ toast("Is jersey ki photo nahi mili."); return; }
+    var fileName = (j.name || "jersey").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "jersey";
+    toast("Download ho raha hai...");
+    fetch(img).then(function(r){
+      if (!r.ok) throw new Error("fetch failed");
+      return r.blob();
+    }).then(function(blob){
+      var ext = blob.type.indexOf("png") !== -1 ? "png" :
+                blob.type.indexOf("svg") !== -1 ? "svg" :
+                blob.type.indexOf("webp") !== -1 ? "webp" : "jpg";
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = fileName + "." + ext;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    }).catch(function(){
+      window.open(img, "_blank", "noopener");
+    });
+  }
+
+  /* ---------- Preview modal ---------- */
+  var modalJersey = null;
+  function openPreview(j){
+    if (!j) return;
+    modalJersey = j;
+    $("modalImg").src = safeImageUrl(j.imageUrl);
+    $("modalImg").alt = j.name || "Jersey";
+    $("modalName").textContent = j.name || "";
+    $("modalCat").textContent = j.category || "";
+    $("modal").classList.add("open");
+  }
+  function closePreview(){ $("modal").classList.remove("open"); modalJersey = null; }
+  $("modalClose").addEventListener("click", closePreview);
+  $("modal").addEventListener("click", function(e){ if (e.target === this) closePreview(); });
+  $("modalDownload").addEventListener("click", function(){ downloadJersey(modalJersey); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closePreview(); });
+
+  /* ---------- Search / share / contact ---------- */
+  searchInput.addEventListener("input", function(){
+    searchText = searchInput.value.trim().toLowerCase();
+    renderGrid();
+  });
+  $("shareBtn").addEventListener("click", function(){
+    var text = "Gaming Jerseys dekho aur apni pasand ki jersey ek tap me download karo: " + siteUrl();
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+  });
+  (function(){
+    var num = String(cfg.WHATSAPP_NUMBER || "").replace(/[^0-9]/g, "");
+    if (num){
+      var btn = $("waContact");
+      btn.href = "https://wa.me/" + num + "?text=" +
+        encodeURIComponent("Assalam o Alaikum! Mujhe jersey ke baare me baat karni hai.");
+      btn.style.display = "flex";
+    }
+  })();
+
+  /* ---------- Admin open/close (hidden) ---------- */
+  function openAdmin(){
+    $("publicView").style.display = "none";
+    $("adminView").style.display = "block";
+    window.scrollTo(0, 0);
+    if (window.location.hash !== "#admin"){
+      history.replaceState(null, "", "#admin");
+    }
+    refreshAdminPanels();
+  }
+  function closeAdmin(){
+    $("adminView").style.display = "none";
+    $("publicView").style.display = "block";
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+    window.scrollTo(0, 0);
+  }
+  $("backBtn").addEventListener("click", closeAdmin);
+  window.addEventListener("hashchange", function(){
+    if (window.location.hash === "#admin") openAdmin();
+  });
+
+  /* ---------- Admin panels state ---------- */
+  function refreshAdminPanels(){
+    $("setupPanel").style.display = demoMode ? "block" : "none";
+    $("authPanel").style.display = (!demoMode && !currentUser) ? "block" : "none";
+    $("userPanel").style.display = (!demoMode && currentUser) ? "block" : "none";
+    if (currentUser) $("userEmail").textContent = currentUser.email || "";
+    $("notAllowed").style.display = (currentUser && !isAdmin && !adminCheckPending) ? "block" : "none";
+    $("formPanel").style.display = isAdmin ? "block" : "none";
+    $("listPanel").style.display = isAdmin ? "block" : "none";
+    renderAdminList();
+  }
+  function renderAdminList(){
+    var el = $("adminList");
+    if (!isAdmin) return;
+    var real = jerseys.filter(function(j){ return !j.sample; });
+    if (!real.length){
+      el.innerHTML = '<p class="hint">Abhi koi jersey add nahi hui. Upar wale form se pehli jersey add karo.</p>';
+      return;
+    }
+    el.innerHTML = real.map(function(j){
+      return '<div class="admin-item">' +
+        '<img src="' + esc(safeImageUrl(j.imageUrl)) + '" alt="">' +
+        '<div class="info"><b>' + esc(j.name) + "</b><span>" + esc(j.category || "") +
+          (safeLink(j.downloadUrl) ? " • download link laga hai" : " • photo download hogi") + "</span></div>" +
+        '<button type="button" class="mini-btn" data-edit="' + esc(j.id) + '">Edit</button>' +
+        '<button type="button" class="mini-btn danger" data-del="' + esc(j.id) + '">Delete</button>' +
+      "</div>";
+    }).join("");
+    Array.prototype.forEach.call(el.querySelectorAll("[data-edit]"), function(b){
+      b.addEventListener("click", function(){ startEdit(b.getAttribute("data-edit")); });
+    });
+    Array.prototype.forEach.call(el.querySelectorAll("[data-del]"), function(b){
+      b.addEventListener("click", function(){ deleteJersey(b.getAttribute("data-del")); });
+    });
+  }
+
+  /* ---------- Photo compress (Firestore me save karne ke liye) ---------- */
+  // Photo browser me hi chhoti ho jati hai: zyada se zyada 1000px,
+  // JPEG quality adjust karke data URL ~700KB se neeche rakha jata hai
+  // taake Firestore ki 1MB document limit se safely andar rahe.
+  function compressPhoto(file){
+    return new Promise(function(resolve, reject){
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        URL.revokeObjectURL(url);
+        try { resolve(encodePhoto(img)); }
+        catch (e) { reject(new Error("Photo compress nahi hui. Doosri photo try karo.")); }
+      };
+      img.onerror = function(){
+        URL.revokeObjectURL(url);
+        reject(new Error("Photo parhi nahi gayi. Doosri photo try karo."));
+      };
+      img.src = url;
+    });
+  }
+  function encodePhoto(img){
+    var maxDim = 1000;
+    var scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+    var width = Math.max(1, Math.round(img.naturalWidth * scale));
+    var height = Math.max(1, Math.round(img.naturalHeight * scale));
+    var qualities = [0.82, 0.72, 0.62, 0.52, 0.42, 0.34];
+    var targetChars = 900000; // base64 chars; asal size iska ~3/4, yani ~675KB
+    while (true){
+      var canvas = document.createElement("canvas");
+      canvas.width = width; canvas.height = height;
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(img, 0, 0, width, height);
+      var best = "";
+      for (var i = 0; i < qualities.length; i++){
+        best = canvas.toDataURL("image/jpeg", qualities[i]);
+        if (best.length <= targetChars) return best;
+      }
+      if (width <= 400) return best;
+      width = Math.max(1, Math.round(width * 0.8));
+      height = Math.max(1, Math.round(height * 0.8));
+    }
+  }
+
+  /* ---------- Admin Gmail hash check ---------- */
+  function sha256Hex(text){
+    if (!window.crypto || !crypto.subtle || !window.TextEncoder) return Promise.resolve("");
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function(buf){
+      return Array.prototype.map.call(new Uint8Array(buf), function(b){
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    }).catch(function(){ return ""; });
+  }
+
+  /* ---------- Admin form ---------- */
+  var photoInput = $("fPhoto"), photoPreview = $("photoPreview");
+  photoInput.addEventListener("change", function(){
+    var f = photoInput.files && photoInput.files[0];
+    if (!f){ photoPreview.style.display = "none"; return; }
+    photoPreview.src = URL.createObjectURL(f);
+    photoPreview.style.display = "block";
+  });
+  function resetForm(){
+    editingId = null; editingImageUrl = "";
+    $("jerseyForm").reset();
+    photoPreview.style.display = "none";
+    $("formTitle").textContent = "Nayi Jersey Add Karo";
+    $("submitBtn").textContent = "Jersey Add Karo";
+    $("cancelEditBtn").style.display = "none";
+    $("photoHint").textContent = "Phone ki gallery se photo chuno. Photo khud chhoti (compress) ho kar save hogi.";
+  }
+  $("cancelEditBtn").addEventListener("click", resetForm);
+  function startEdit(id){
+    var j = findJersey(id);
+    if (!j) return;
+    editingId = id;
+    editingImageUrl = j.imageUrl || "";
+    $("fName").value = j.name || "";
+    $("fCategory").value = j.category || "";
+    $("fDownload").value = j.downloadUrl || "";
+    photoInput.value = "";
+    if (safeImageUrl(j.imageUrl)){
+      photoPreview.src = safeImageUrl(j.imageUrl);
+      photoPreview.style.display = "block";
+    }
+    $("photoHint").textContent = "Photo badalni hai to nayi photo chuno, warna purani hi rahegi.";
+    $("formTitle").textContent = "Jersey Edit Karo";
+    $("submitBtn").textContent = "Changes Save Karo";
+    $("cancelEditBtn").style.display = "block";
+    $("formPanel").scrollIntoView({behavior:"smooth"});
+  }
+  function deleteJersey(id){
+    var j = findJersey(id);
+    if (!j || !db) return;
+    if (!window.confirm('"' + (j.name || "Jersey") + '" delete kar dun? Ye wapas nahi ayegi.')) return;
+    db.collection("jerseys").doc(id).delete().then(function(){
+      toast("Jersey delete ho gayi.");
+      if (editingId === id) resetForm();
+    }).catch(function(err){
+      toast("Delete nahi hua: " + err.message);
+    });
+  }
+  $("jerseyForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!isAdmin || !db){ toast("Pehle admin Gmail se sign in karo."); return; }
+    var name = $("fName").value.trim();
+    var category = $("fCategory").value.trim();
+    var downloadUrl = $("fDownload").value.trim();
+    var file = photoInput.files && photoInput.files[0];
+    if (!name || !category){ toast("Name aur category lazmi likho."); return; }
+    if (downloadUrl && !safeLink(downloadUrl)){
+      toast("Download link sahi nahi hai. Link https:// se shuru hona chahiye.");
+      return;
+    }
+    if (!editingId && !file){ toast("Jersey ki photo lazmi chuno."); return; }
+
+    var btn = $("submitBtn");
+    btn.disabled = true;
+    btn.textContent = "Save ho raha hai...";
+
+    function save(imageUrl){
+      var data = { name:name, category:category, imageUrl:imageUrl, downloadUrl:downloadUrl };
+      var op;
+      if (editingId){
+        data.updatedAt = firebase.firestore.FieldValue.serverTimestamp();
+        op = db.collection("jerseys").doc(editingId).update(data);
+      } else {
+        data.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+        op = db.collection("jerseys").add(data);
+      }
+      return op.then(function(){
+        toast(editingId ? "Jersey update ho gayi!" : "Jersey add ho gayi!");
+        resetForm();
+      });
+    }
+    var work;
+    if (file){
+      work = compressPhoto(file).then(function(dataUrl){ return save(dataUrl); });
+    } else {
+      work = save(editingImageUrl);
+    }
+    work.catch(function(err){
+      toast("Save nahi hua: " + err.message);
+    }).then(function(){
+      btn.disabled = false;
+      btn.textContent = editingId ? "Changes Save Karo" : "Jersey Add Karo";
+    });
+  });
+
+  /* ---------- Auth buttons ---------- */
+  $("signInBtn").addEventListener("click", function(){
+    if (!auth) return;
+    var provider = new firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(provider).catch(function(err){
+      if (err && (err.code === "auth/popup-blocked" || err.code === "auth/cancelled-popup-request")){
+        auth.signInWithRedirect(provider);
+      } else if (err && err.code !== "auth/popup-closed-by-user"){
+        toast("Sign in nahi hua: " + err.message);
+      }
+    });
+  });
+  $("signOutBtn").addEventListener("click", function(){
+    if (auth) auth.signOut();
+  });
+
+  /* ---------- Start ---------- */
+  if (demoMode){
+    jerseys = sampleJerseys.slice();
+    renderAll();
+  } else if (window.firebase) {
+    try {
+      firebase.initializeApp(fb);
+      auth = firebase.auth();
+      db = firebase.firestore();
+
+      db.collection("jerseys").orderBy("createdAt", "desc").onSnapshot(function(snap){
+        jerseys = snap.docs.map(function(doc){
+          var d = doc.data() || {};
+          return {
+            id: doc.id,
+            name: d.name || "",
+            category: d.category || "",
+            imageUrl: d.imageUrl || "",
+            downloadUrl: d.downloadUrl || ""
+          };
+        });
+        // Jab tak admin pehli asli jersey add na kare, gallery khali
+        // na lage is liye sample jerseys dikhao.
+        if (!jerseys.length) jerseys = sampleJerseys.slice();
+        renderAll();
+      }, function(err){
+        grid.innerHTML = '<div class="empty">Jerseys load nahi huin.<br>' + esc(err.message) + "</div>";
+      });
+
+      auth.onAuthStateChanged(function(user){
+        currentUser = user;
+        isAdmin = false;
+        adminCheckPending = !!user;
+        refreshAdminPanels();
+        if (user){
+          var email = String(user.email || "").trim().toLowerCase();
+          sha256Hex(email).then(function(hash){
+            if (currentUser !== user) return;
+            adminCheckPending = false;
+            isAdmin = !!hash && hash === ADMIN_EMAIL_HASH;
+            refreshAdminPanels();
+          });
+        }
+      });
+    } catch (err) {
+      jerseys = sampleJerseys.slice();
+      renderAll();
+      toast("Firebase start nahi hua, demo jerseys dikha raha hun.");
+    }
+  } else {
+    jerseys = sampleJerseys.slice();
+    renderAll();
+  }
+
+  if (window.location.hash === "#admin") openAdmin();
+})();
+</script>
+</body>
+</html>
